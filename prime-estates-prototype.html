@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME. Estates &amp; Plots — Property Website + CRM Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF9F5; --navy:#101828; --navy2:#182238; --gold:#D9A441; --gold-d:#C4932F;
+  --gold-soft:#F6ECD8; --ink:#1F2430; --muted:#6B7280; --line:#E7E4DC; --card:#FFFFFF;
+  --green:#1E7A46; --green-bg:#E7F3EC; --red:#C0392B; --red-bg:#FAE9E6;
+  --serif:'Playfair Display',serif; --sans:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --rad:14px; --sh:0 6px 24px rgba(16,24,40,.08); --sh2:0 14px 40px rgba(16,24,40,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+img{display:block;max-width:100%}
+button{font-family:var(--sans);cursor:pointer;border:none;background:none;font-size:14px}
+input,select,textarea{font-family:var(--sans);font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.serif{font-family:var(--serif)}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow.grey{color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:10px;padding:11px 18px;transition:.18s;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--gold-d)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--navy)}
+.btn-green{background:#25D366;color:#fff}.btn-green:hover{background:#1eb956}
+.btn-red{background:var(--red-bg);color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pill-fair{background:var(--green-bg);color:var(--green)}
+.pill-above{background:var(--red-bg);color:var(--red)}
+.pill-gold{background:var(--gold-soft);color:#8a6a1e}
+.pill-navy{background:#E8ECF5;color:var(--navy)}
+.chip{padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:13px;transition:.15s}
+.chip:hover{border-color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;box-shadow:var(--sh2);z-index:999;opacity:0;transition:.3s;font-weight:500;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast b{color:var(--gold)}
+
+/* preview bar */
+.previewbar{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);padding:9px 0}
+.previewbar .wrap{display:flex;align-items:center;gap:12px}
+.previewbar .eyebrow{color:#8A93A6}
+.pv-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:99px;color:#C6CCD8;font-weight:600;font-size:13px}
+.pv-tab.on{background:var(--gold);color:var(--navy)}
+.previewbar .note{margin-left:auto;font-style:italic;color:#8A93A6;font-size:12.5px}
+
+/* header */
+.header{background:var(--navy);color:#fff;padding:15px 0;position:sticky;top:0;z-index:60}
+.header .wrap{display:flex;align-items:center;gap:26px}
+.logo{line-height:1}.logo .serif{font-size:25px;font-weight:700;color:#fff}.logo .serif span{color:var(--gold)}
+.logo .eyebrow{font-size:9.5px;margin-top:3px}
+.nav{display:flex;gap:22px;margin-left:8px}
+.nav a{color:#C6CCD8;text-decoration:none;font-weight:500;font-size:14px}
+.nav a:hover,.nav a.on{color:var(--gold)}
+.header .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.header .phone{color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.hamb{display:none;color:#fff;font-size:22px}
+
+/* hero */
+.hero{background:linear-gradient(rgba(13,20,35,.82),rgba(13,20,35,.88)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=70') center/cover;color:#fff;padding:78px 0 88px;text-align:center}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,54px);font-weight:700;margin:14px 0 12px}
+.hero h1 em{color:var(--gold)}
+.hero p{color:#C6CCD8;max-width:620px;margin:0 auto 30px;font-size:16px}
+.searchbox{background:#fff;border-radius:16px;padding:16px;max-width:900px;margin:0 auto;box-shadow:var(--sh2);color:var(--ink)}
+.searchtabs{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}
+.searchrow{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px}
+.stats{background:var(--navy);color:#fff;padding:26px 0}
+.stats .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px;text-align:center}
+.stats .num{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--gold)}
+.stats .lbl{font-size:12.5px;color:#C6CCD8;margin-top:2px}
+
+/* alert banner */
+.alertbanner{background:linear-gradient(100deg,var(--navy),var(--navy2));border-top:3px solid var(--gold);border-radius:var(--rad);color:#fff;padding:22px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:26px 0}
+.alertbanner .bell{width:52px;height:52px;border-radius:50%;background:rgba(217,164,65,.15);display:flex;align-items:center;justify-content:center;font-size:22px}
+.alertbanner h3{font-family:var(--serif);font-size:19px;color:var(--gold)}
+.alertbanner p{color:#C6CCD8;font-size:13.5px}
+.alertbanner form{margin-left:auto;display:flex;gap:9px}
+.alertbanner input{width:230px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
+.alertbanner input::placeholder{color:#8A93A6}
+
+/* listings layout */
+.listwrap{display:grid;grid-template-columns:290px 1fr;gap:26px;align-items:start;padding:10px 0 50px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:22px;position:sticky;top:86px}
+.filters h3{font-family:var(--serif);font-size:20px}
+.fhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.fgroup{padding:15px 0;border-top:1px solid var(--line)}
+.fgroup:first-of-type{border-top:none;padding-top:6px}
+.fgroup .eyebrow{display:block;margin-bottom:10px}
+.fgroup .chips{display:flex;flex-wrap:wrap;gap:7px}
+.range{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.resulthead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.resulthead .count{font-size:17px}
+.resulthead .count b{font-family:var(--serif);font-size:21px}
+.resulthead select{width:auto;margin-left:auto}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.card .imgbox{position:relative;height:200px;background:#dcdcd4}
+.card .imgbox img{width:100%;height:100%;object-fit:cover}
+.ribbon{position:absolute;top:12px;left:0;background:var(--gold);color:var(--navy);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:6px 13px 6px 11px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
+.vbadge{position:absolute;top:12px;right:12px;background:rgba(16,24,40,.78);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+.tagline{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,20,35,.85));color:#E5E9F2;font-size:12px;padding:26px 13px 9px}
+.card .body{padding:16px 17px 15px}
+.card .price{font-family:var(--serif);font-size:23px;font-weight:700}
+.card .price small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+.card .pills{margin:8px 0 9px}
+.card h4{font-size:16px;font-weight:600;margin-bottom:3px}
+.card .loc{color:var(--muted);font-size:13px}
+.card .foot{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:13px;padding-top:11px;font-size:13px;color:var(--ink)}
+.card .foot b{font-weight:600}
+.match{margin-left:auto;text-align:right;line-height:1}
+.match .n{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--gold)}
+.match .t{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted)}
+
+/* sections */
+.section{padding:52px 0}
+.sechead{text-align:center;max-width:640px;margin:0 auto 34px}
+.sechead h2{font-family:var(--serif);font-size:33px;font-weight:700;margin-top:10px}
+.sechead h2 em{color:var(--gold)}
+.sechead p{color:var(--muted);margin-top:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:26px 22px;text-align:center;cursor:pointer;transition:.2s}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--gold)}
+.cat .ic{font-size:30px}
+.cat h4{font-family:var(--serif);font-size:19px;margin:10px 0 4px}
+.cat p{color:var(--muted);font-size:13px}
+.whyrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.why{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:26px}
+.why .ic{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px}
+.why h4{font-size:16px;margin-bottom:6px}
+.why p{color:var(--muted);font-size:13.5px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:24px}
+.testi .stars{color:var(--gold);letter-spacing:2px}
+.testi p{margin:12px 0 14px;font-size:14px;color:#3a4150}
+.testi .who{display:flex;align-items:center;gap:11px}
+.testi .av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700}
+.testi .who b{display:block;font-size:14px}
+.testi .who span{font-size:12px;color:var(--muted)}
+.ctaband{background:linear-gradient(100deg,var(--navy),#0c1526);border-radius:18px;color:#fff;padding:44px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;border:1px solid rgba(217,164,65,.25)}
+.ctaband h2{font-family:var(--serif);font-size:30px}
+.ctaband h2 em{color:var(--gold)}
+.ctaband p{color:#C6CCD8;margin-top:10px;font-size:14.5px}
+.ctaband form{display:grid;gap:10px;background:rgba(255,255,255,.05);padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.1)}
+.ctaband input,.ctaband select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff}
+.ctaband input::placeholder{color:#8A93A6}
+.ctaband option{color:var(--ink)}
+
+/* footer */
+.footer{background:var(--navy);color:#C6CCD8;padding:52px 0 24px;margin-top:20px}
+.footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer h5{color:#fff;font-size:14px;margin-bottom:14px}
+.footer a{display:block;color:#8A93A6;text-decoration:none;font-size:13.5px;margin-bottom:9px}
+.footer a:hover{color:var(--gold)}
+.footer .fine{font-size:12px;padding-top:20px;color:#5d6575;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wafloat{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 10px 26px rgba(37,211,102,.45);z-index:80;text-decoration:none;transition:.2s}
+.wafloat:hover{transform:scale(1.08)}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(10,15,26,.66);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:26px 16px;overflow-y:auto;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:18px;max-width:960px;width:100%;overflow:hidden;box-shadow:var(--sh2);margin:auto}
+.mhero{position:relative;height:340px;background:#1c2333}
+.mhero>img{width:100%;height:100%;object-fit:cover}
+.mhero .shade{position:absolute;inset:0;background:linear-gradient(rgba(13,20,35,.18),rgba(13,20,35,.82))}
+.mhero .close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(16,24,40,.72);color:#fff;font-size:17px;z-index:3}
+.mhero .thumbs{position:absolute;top:16px;right:66px;display:flex;gap:7px;z-index:3}
+.mhero .thumbs img{width:46px;height:36px;object-fit:cover;border-radius:7px;border:2px solid rgba(255,255,255,.65);cursor:pointer}
+.mhero .thumbs img.on{border-color:var(--gold)}
+.mhero .info{position:absolute;left:26px;right:26px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#fff;z-index:2}
+.mhero .info h2{font-family:var(--serif);font-size:29px;font-weight:700}
+.mhero .info .loc{color:#C6CCD8;font-size:13.5px;margin-top:4px}
+.mhero .info .pr{font-family:var(--serif);font-size:30px;font-weight:700;text-align:right;white-space:nowrap}
+.mhero .info .pr small{font-family:var(--sans);font-size:13px;font-weight:400;color:#C6CCD8;display:block}
+.mact{display:flex;align-items:center;gap:9px;padding:15px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mact .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.mtabs{display:flex;gap:4px;padding:10px 24px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.mtab{padding:10px 14px;font-weight:600;font-size:13.5px;color:var(--muted);border:1px solid transparent;border-radius:9px 9px 0 0;white-space:nowrap}
+.mtab.on{color:var(--ink);border-color:var(--line);border-bottom-color:#fff;margin-bottom:-1px;background:#fff}
+.mbody{padding:26px 24px}
+.mbody h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.mbody .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.specgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px}
+.spec{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.spec .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spec .v{font-weight:600;margin-top:3px;font-size:14px}
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.amen div{background:var(--green-bg);color:var(--green);border-radius:9px;padding:9px 13px;font-size:13.5px;font-weight:500}
+.landmark{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.landmark span:last-child{margin-left:auto;color:var(--muted)}
+.chartbox{border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:#fff}
+.emigrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.emigrid label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
+.emiout{background:var(--navy);border-radius:var(--rad);color:#fff;padding:24px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.emiout .big{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold);margin:6px 0}
+.emiout .row{display:flex;justify-content:space-between;font-size:13px;color:#C6CCD8;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;margin-top:12px}
+.enq{background:var(--bg);border-top:1px solid var(--line);padding:24px}
+.enq h3{font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.enq p{color:var(--muted);font-size:13px;margin-bottom:15px}
+.enq .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:11px}
+.enq .row1{display:grid;grid-template-columns:1fr 220px auto;gap:11px;align-items:start}
+
+/* ============ ADMIN ============ */
+.loginbg{min-height:calc(100vh - 46px);display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(13,20,35,.9),rgba(13,20,35,.94)),url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&q=60') center/cover;padding:20px}
+.logincard{background:#fff;border-radius:18px;padding:38px;width:400px;box-shadow:var(--sh2)}
+.logincard h2{font-family:var(--serif);font-size:26px;margin:14px 0 4px}
+.logincard p{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+.logincard label{font-size:13px;font-weight:600;display:block;margin:13px 0 5px}
+.adminshell{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 46px)}
+.sidebar{background:var(--navy);color:#C6CCD8;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.sidebar .logo{padding:0 10px 18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.snav{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;color:#C6CCD8;font-weight:500;font-size:14px;width:100%;text-align:left}
+.snav:hover{background:rgba(255,255,255,.06);color:#fff}
+.snav.on{background:var(--gold);color:var(--navy);font-weight:700}
+.snav .badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.snav.on .badge{background:var(--navy);color:#fff}
+.sidebar .bottom{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.main{padding:28px 30px;overflow-x:hidden}
+.mainhead{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.mainhead h1{font-family:var(--serif);font-size:27px}
+.mainhead .right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:19px 20px}
+.stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--serif);font-size:31px;font-weight:700;margin-top:6px}
+.stat .d{font-size:12px;margin-top:4px;color:var(--green);font-weight:600}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px;margin-bottom:22px}
+.panel h3{font-family:var(--serif);font-size:19px;margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid #F0EEE6;vertical-align:middle}
+.tbl tr:hover td{background:#FBFAF6}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:10px}
+.bar{flex:1;background:linear-gradient(var(--gold),var(--gold-d));border-radius:7px 7px 0 0;position:relative;min-height:6px}
+.bar span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;font-weight:700}
+.bar i{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted);font-style:normal}
+.dashgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(215px,1fr));gap:13px;overflow-x:auto;align-items:start;padding-bottom:8px}
+.kcol{background:#F1EFE8;border-radius:var(--rad);padding:12px;min-height:180px}
+.kcol h4{font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;display:flex;justify-content:space-between;padding:2px 4px 10px;color:#4b5263}
+.kcol h4 span{background:#fff;border-radius:99px;padding:0 8px;font-size:11px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 13px;margin-bottom:9px;cursor:pointer;transition:.15s;box-shadow:0 1px 4px rgba(16,24,40,.05)}
+.kcard:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.kcard b{font-size:14px;display:block}
+.kcard .ph{font-size:12.5px;color:var(--muted);margin:2px 0}
+.kcard .prop{font-size:12px;color:var(--navy);background:#EEF1F7;border-radius:7px;padding:3px 8px;display:inline-block;margin:5px 0}
+.kcard .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.kcard.overdue{border-color:var(--red)}
+.kcard .od{color:var(--red);font-size:11px;font-weight:700;margin-top:5px}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:94vw;background:#fff;z-index:120;box-shadow:-18px 0 50px rgba(16,24,40,.25);display:flex;flex-direction:column;transform:translateX(100%);transition:.28s}
+.drawer.open{transform:none}
+.drawer .dhead{background:var(--navy);color:#fff;padding:20px 22px}
+.drawer .dhead h3{font-family:var(--serif);font-size:21px}
+.drawer .dhead .ph{color:#C6CCD8;font-size:13px;margin-top:3px}
+.drawer .dbody{padding:20px 22px;overflow-y:auto;flex:1}
+.drawer label{font-size:12.5px;font-weight:600;display:block;margin:13px 0 5px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:13.5px}
+.note .t{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:2px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.formgrid label{font-size:12.5px;font-weight:600;display:block;margin-bottom:4px}
+.formgrid .full{grid-column:1/-1}
+.modal.small{max-width:660px}
+.modal.small .mbody{max-height:70vh;overflow-y:auto}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;padding:15px 24px;border-top:1px solid var(--line);background:var(--bg)}
+.thumbtag{font-size:11px;font-family:var(--mono);padding:3px 9px;border-radius:99px;background:#EEF1F7;color:var(--navy);font-weight:700}
+.thumbtag.sold{background:var(--red-bg);color:var(--red)}
+.thumbtag.active{background:var(--green-bg);color:var(--green)}
+
+@media(max-width:1020px){
+  .listwrap{grid-template-columns:1fr}
+  .filters{position:static}
+  .dashgrid,.ctaband,.emigrid{grid-template-columns:1fr}
+  .footgrid{grid-template-columns:1fr 1fr}
+  .adminshell{grid-template-columns:1fr}
+  .sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .sidebar .logo{border:none;padding:0 10px;margin:0}
+  .sidebar .bottom{margin:0;border:none;padding:0}
+}
+@media(max-width:760px){
+  .nav{display:none}
+  .hamb{display:block}
+  .nav.openm{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:16px 22px;gap:14px;border-top:1px solid rgba(255,255,255,.08)}
+  .searchrow,.enq .row2,.enq .row1{grid-template-columns:1fr}
+  .alertbanner form{margin-left:0;width:100%}
+  .alertbanner input{width:100%}
+  .mhero .info{flex-direction:column;align-items:flex-start}
+  .header .phone{display:none}
+}
+</style>
+</head>
+<body>
+<!-- PREVIEW AS BAR -->
+<div class="previewbar">
+  <div class="wrap">
+    <span class="eyebrow grey">Preview as</span>
+    <button class="pv-tab on" id="pvSite" onclick="switchApp('site')">🏠 Website</button>
+    <button class="pv-tab" id="pvAdmin" onclick="switchApp('admin')">📊 Admin / CRM</button>
+    <span class="note">Phase 1 prototype · leads flow live from website → CRM ⇢</span>
+  </div>
+</div>
+
+<!-- ================= WEBSITE ================= -->
+<div id="siteView">
+  <header class="header">
+    <div class="wrap">
+      <div class="logo">
+        <div class="serif" id="brandLogo">PRIME<span>.</span></div>
+        <div class="eyebrow">Estates &amp; Plots</div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <a href="#" class="on" onclick="setPurpose('all');return false">Home</a>
+        <a href="#listings" onclick="setPurpose('buy')">Buy</a>
+        <a href="#listings" onclick="setPurpose('rent')">Rent</a>
+        <a href="#listings" onclick="setType('plot')">Plots</a>
+        <a href="#why">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="right">
+        <a class="phone" id="brandPhoneLink" href="tel:+919876543210">📞 +91 98765 43210</a>
+        <button class="btn btn-gold" onclick="scrollToId('contact')">Post Your Requirement</button>
+        <button class="hamb" onclick="document.getElementById('mainNav').classList.toggle('openm')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow" id="heroEyebrow">Lucknow · Verified Listings · RERA Registered</div>
+      <h1>Find your <em>perfect</em> property<br>in <span id="heroCity">Lucknow</span>.</h1>
+      <p>Flats, plots, villas and commercial spaces — every listing verified, every price checked against the market. No ghosts, no guesswork.</p>
+      <div class="searchbox">
+        <div class="searchtabs">
+          <button class="chip on" data-sp="buy" onclick="heroTab(this,'buy')">Buy</button>
+          <button class="chip" data-sp="rent" onclick="heroTab(this,'rent')">Rent</button>
+          <button class="chip" data-sp="plot" onclick="heroTab(this,'plot')">Plots</button>
+        </div>
+        <div class="searchrow">
+          <input id="hSearch" placeholder="Search locality, project or keyword…">
+          <select id="hType"><option value="all">All Types</option><option value="flat">Flat / Apartment</option><option value="plot">Plot</option><option value="villa">Villa / House</option><option value="shop">Shop / Office</option></select>
+          <select id="hBudget"><option value="0">Any Budget</option><option value="3000000">Under ₹30 L</option><option value="6000000">Under ₹60 L</option><option value="10000000">Under ₹1 Cr</option><option value="25000000">Under ₹2.5 Cr</option></select>
+          <button class="btn btn-navy" onclick="heroSearch()">🔍 Search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div><div class="num">500+</div><div class="lbl">Properties Listed</div></div>
+      <div><div class="num">1,200+</div><div class="lbl">Happy Clients</div></div>
+      <div><div class="num">15 yrs</div><div class="lbl">Market Experience</div></div>
+      <div><div class="num">100%</div><div class="lbl">RERA Compliant</div></div>
+    </div>
+  </div>
+
+  <div class="wrap" id="listings">
+    <div class="alertbanner">
+      <div class="bell">🔔</div>
+      <div>
+        <h3>Get alerts for this search</h3>
+        <p>New properties matching your filters, sent the moment they're listed.</p>
+      </div>
+      <form onsubmit="return alertSubmit(event)">
+        <input type="email" id="alertEmail" placeholder="your@email.com" required>
+        <button class="btn btn-gold" type="submit">Notify me</button>
+      </form>
+    </div>
+
+    <div class="listwrap">
+      <aside class="filters">
+        <div class="fhead"><h3>Filters</h3><button class="eyebrow" style="cursor:pointer" onclick="clearFilters()">Clear all</button></div>
+        <div class="fgroup"><span class="eyebrow grey">Purpose</span>
+          <div class="chips" id="fPurpose">
+            <button class="chip on" data-v="all" onclick="fSet('purpose','all',this)">All</button>
+            <button class="chip" data-v="buy" onclick="fSet('purpose','buy',this)">Buy</button>
+            <button class="chip" data-v="rent" onclick="fSet('purpose','rent',this)">Rent</button>
+          </div>
+        </div>
+        <div class="fgroup"><span class="eyebrow grey">Property Type</span>
+          <div class="chips" id="fType">
+            <button class="chip on" data-v="all" onclick="fSet('type','all',this)">All</button>
+            <button class="chip" data-v="flat" onclick="fSet('type','flat',this)">Flat</button>
+            <button class="chip" data-v="plot" onclick="fSet('type','plot',this)">Plot</button>
+            <button class="chip" data-v="villa" onclick="fSet('type','villa',this)">Villa</button>
+            <button class="chip" data-v="shop" onclick="fSet('type','shop',this)">Shop/Office</button>
+          </div>
+        </div>
+        <div class="fgroup"><span class="eyebrow grey">Budget · Max (Buy)</span>
+          <div class="range"><input type="range" id="fBudget" min="1500000" max="30000000" step="500000" value="30000000" oninput="fBudgetChange(this.value)" style="padding:0"></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)"><span>₹15 L</span><b id="fBudgetLbl" style="color:var(--ink)">Any</b><span>₹3 Cr</span></div>
+        </div>
+        <div class="fgroup"><span class="eyebrow grey">Bedrooms</span>
+          <div class="chips" id="fBeds">
+            <button class="chip on" data-v="0" onclick="fSet('beds','0',this)">Any</button>
+            <button class="chip" data-v="1" onclick="fSet('beds','1',this)">1</button>
+            <button class="chip" data-v="2" onclick="fSet('beds','2',this)">2</button>
+            <button class="chip" data-v="3" onclick="fSet('beds','3',this)">3+</button>
+          </div>
+        </div>
+        <div class="fgroup"><span class="eyebrow grey">Furnishing</span>
+          <div class="chips" id="fFurn">
+            <button class="chip on" data-v="all" onclick="fSet('furn','all',this)">Any</button>
+            <button class="chip" data-v="Furnished" onclick="fSet('furn','Furnished',this)">Furnished</button>
+            <button class="chip" data-v="Unfurnished" onclick="fSet('furn','Unfurnished',this)">Unfurnished</button>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="resulthead">
+          <div class="count"><b id="resCount">0</b> verified properties in <span class="heroCityTxt">Lucknow</span></div>
+          <select id="sortSel" onchange="renderGrid()">
+            <option value="match">Best match</option>
+            <option value="plow">Price: low to high</option>
+            <option value="phigh">Price: high to low</option>
+            <option value="new">Newest first</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sechead"><span class="eyebrow">Browse by category</span><h2>What are you <em>looking</em> for?</h2></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sechead"><span class="eyebrow">Why choose us</span><h2>Property, done <em>properly</em>.</h2></div>
+      <div class="whyrow">
+        <div class="why"><div class="ic">✅</div><h4>Verified Listings</h4><p>Every property is physically inspected and document-checked before it goes live.</p></div>
+        <div class="why"><div class="ic">⚖️</div><h4>Fair Pricing</h4><p>Each listing shows how its price compares to the locality median — no overpaying.</p></div>
+        <div class="why"><div class="ic">📜</div><h4>Legal Assistance</h4><p>Registry, mutation, RERA compliance and agreement drafting handled end-to-end.</p></div>
+        <div class="why"><div class="ic">🏦</div><h4>Home Loan Help</h4><p>Tie-ups with leading banks. Best rates negotiated, paperwork done for you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sechead"><span class="eyebrow">Testimonials</span><h2>Clients who found <em>home</em>.</h2></div>
+      <div class="whyrow">
+        <div class="testi"><div class="stars">★★★★★</div><p>"Bought a 2 BHK in Gomti Nagar through them. Transparent pricing, zero brokerage surprises, registry done in 3 weeks."</p><div class="who"><div class="av">RS</div><div><b>Rahul Srivastava</b><span>Flat buyer · Gomti Nagar</span></div></div></div>
+        <div class="testi"><div class="stars">★★★★★</div><p>"They sold my plot in Sushant Golf City at 8% above my expected price. The site visit management was excellent."</p><div class="who"><div class="av">AK</div><div><b>Anita Khanna</b><span>Plot seller · Sushant Golf City</span></div></div></div>
+        <div class="testi"><div class="stars">★★★★★</div><p>"As an NRI I did everything remotely — video tours, digital paperwork, loan tie-up. Flawless experience."</p><div class="who"><div class="av">MJ</div><div><b>Mohit Jaiswal</b><span>NRI investor · Dubai</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="ctaband">
+        <div>
+          <span class="eyebrow">List with us</span>
+          <h2>Want to sell or rent your <em>property?</em></h2>
+          <p>List your flat, plot or commercial space with us. Verified buyers, fair-price guidance and full legal support — from listing to registry.</p>
+          <p style="margin-top:16px">📞 <b style="color:#fff" class="brandPhoneTxt">+91 98765 43210</b> · <span class="brandAddrTxt">Hazratganj, Lucknow</span></p>
+        </div>
+        <form onsubmit="return ownerSubmit(event)">
+          <input id="oName" placeholder="Your name" required>
+          <input id="oPhone" placeholder="Phone number (10 digits)" required>
+          <select id="oType"><option value="">Property type…</option><option>Flat</option><option>Plot</option><option>Villa / House</option><option>Shop / Office</option></select>
+          <input id="oLoc" placeholder="Locality (e.g. Gomti Nagar)">
+          <button class="btn btn-gold" type="submit" style="justify-content:center">Get a Free Valuation →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footgrid">
+        <div>
+          <div class="logo"><div class="serif">PRIME<span style="color:var(--gold)">.</span></div><div class="eyebrow">Estates &amp; Plots</div></div>
+          <p style="font-size:13px;color:#8A93A6;margin-top:14px">Trusted property partner in Lucknow since 2011. Flats · Plots · Villas · Commercial.</p>
+        </div>
+        <div><h5>Explore</h5><a href="#listings">Buy Property</a><a href="#listings">Rent Property</a><a href="#listings">Plots</a><a href="#listings">Commercial</a></div>
+        <div><h5>Company</h5><a href="#why">About Us</a><a href="#contact">List Your Property</a><a href="#">Careers</a><a href="#">Blog</a></div>
+        <div><h5>Contact</h5><a href="tel:+919876543210" class="brandPhoneTxt">+91 98765 43210</a><a href="mailto:hello@primeestates.in">hello@primeestates.in</a><a href="#" class="brandAddrTxt">Hazratganj, Lucknow</a></div>
+      </div>
+      <div class="fine"><span>© 2026 Prime Estates &amp; Plots. All rights reserved. RERA Reg: UPRERAAGT12345</span><span>Prices indicative · Demo prototype</span></div>
+    </div>
+  </footer>
+
+  <a class="wafloat" id="waFloat" href="#" target="_blank" title="Chat on WhatsApp">🟢</a>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div id="adminView" class="hide">
+  <div class="loginbg" id="loginScreen">
+    <div class="logincard">
+      <div class="logo"><div class="serif" style="color:var(--navy)">PRIME<span style="color:var(--gold)">.</span></div><div class="eyebrow">Admin · CRM</div></div>
+      <h2>Welcome back</h2>
+      <p>Demo mode — any email &amp; password works.</p>
+      <label>Email</label><input id="loginEmail" value="owner@primeestates.in">
+      <label>Password</label><input id="loginPass" type="password" value="demo1234">
+      <button class="btn btn-navy" style="width:100%;justify-content:center;margin-top:20px" onclick="doLogin()">Sign in →</button>
+    </div>
+  </div>
+
+  <div class="adminshell hide" id="adminShell">
+    <aside class="sidebar">
+      <div class="logo"><div class="serif" style="font-size:22px">PRIME<span style="color:var(--gold)">.</span></div><div class="eyebrow">Admin · CRM</div></div>
+      <button class="snav on" data-p="dash" onclick="adminNav('dash',this)">📊 Dashboard</button>
+      <button class="snav" data-p="props" onclick="adminNav('props',this)">🏢 Properties</button>
+      <button class="snav" data-p="leads" onclick="adminNav('leads',this)">🎯 Leads <span class="badge" id="leadBadge">0</span></button>
+      <button class="snav" data-p="visits" onclick="adminNav('visits',this)">📅 Site Visits</button>
+      <button class="snav" data-p="settings" onclick="adminNav('settings',this)">⚙️ Settings</button>
+      <div class="bottom"><button class="snav" onclick="logout()">← Logout</button></div>
+    </aside>
+    <main class="main" id="adminMain"></main>
+  </div>
+</div>
+
+<!-- property detail modal -->
+<div class="overlay hide" id="propOverlay" onclick="if(event.target===this)closeProp()"></div>
+<!-- add/edit property modal -->
+<div class="overlay hide" id="editOverlay" onclick="if(event.target===this)closeEdit()"></div>
+<!-- lead drawer -->
+<div class="drawer" id="drawer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   PRIME. Estates & Plots — Phase 1 prototype (Website + CRM)
+   All data persists in localStorage. "Reset demo data" in Settings.
+   ============================================================ */
+const KEY='primeCrmV1';
+const IMG={
+a:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=60',
+b:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=60',
+c:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=60',
+d:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&q=60',
+e:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=60',
+f:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=60',
+g:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=60',
+h:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=60',
+i:'https://images.unsplash.com/photo-1560184897-ae75f418493e?w=900&q=60',
+j:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=60',
+k:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=60',
+l:'https://images.unsplash.com/photo-1464146072230-91cabc968266?w=900&q=60',
+m:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=60',
+n:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=60'};
+function P(o){return Object.assign({verified:true,featured:false,status:'active',fair:'fair',diff:'-1% of median',baths:0,furn:'—',amens:['Power Backup','Security','Water Supply'],created:Date.now()-Math.floor(Math.random()*40)*864e5},o)}
+const seedProps=[
+P({id:1,title:'Furnished 2 BHK · Emerald Heights',type:'flat',purpose:'buy',price:6200000,loc:'Gomti Nagar',imgs:[IMG.a,IMG.c,IMG.m],beds:2,baths:2,sqft:1080,furn:'Furnished',featured:true,match:94,diff:'+2% of median',desc:'Sunlit 2 BHK on the 7th floor of Emerald Heights with park-facing balcony, modular kitchen and covered parking. Vastu-compliant, ready to move.',amens:['Lift','Covered Parking','Power Backup','Gym','Clubhouse','24×7 Security','Kids Play Area','Piped Gas'],specs:{Floor:'7 of 12','Age':'3 years',Parking:'1 Covered',Facing:'East','RERA ID':'UPRERAPRJ10231'}}),
+P({id:2,title:'Residential Plot · Sushant Golf City',type:'plot',purpose:'buy',price:8500000,loc:'Sushant Golf City',imgs:[IMG.k,IMG.l,IMG.g],sqft:1800,featured:true,match:91,desc:'LDA-approved corner plot on a 30 ft road inside Sushant Golf City. Boundary wall done, all dues clear, immediate registry possible.',amens:['Gated Township','Parks Nearby','Street Lighting','Underground Cabling'],specs:{'Plot Area':'1800 sqft (200 sq.yd)',Dimensions:'30 × 60 ft',Facing:'North-East','Road Width':'30 ft',Approval:'LDA Approved','Boundary Wall':'Yes','RERA ID':'UPRERAPRJ20114'}}),
+P({id:3,title:'3 BHK with Terrace · Riverside Enclave',type:'flat',purpose:'buy',price:9800000,loc:'Gomti Nagar Extension',imgs:[IMG.b,IMG.d,IMG.c],beds:3,baths:3,sqft:1650,furn:'Semi-Furnished',match:88,fair:'above',diff:'+9% of median',desc:'Spacious 3 BHK with private terrace and river-facing views. Premium tower with double-height lobby and concierge.',amens:['Lift','2 Covered Parking','Swimming Pool','Gym','Clubhouse','24×7 Security'],specs:{Floor:'11 of 14','Age':'1 year',Parking:'2 Covered',Facing:'North','RERA ID':'UPRERAPRJ10442'}}),
+P({id:4,title:'2 BHK for Rent · Vibhuti Khand',type:'flat',purpose:'rent',price:22000,loc:'Vibhuti Khand',imgs:[IMG.c,IMG.a,IMG.i],beds:2,baths:2,sqft:1100,furn:'Furnished',match:90,desc:'Fully furnished 2 BHK opposite Summit Building — ideal for working professionals. AC in both rooms, society gym included.',specs:{Floor:'4 of 9',Deposit:'₹44,000',Furnishing:'Fully Furnished',Available:'Immediate'}}),
+P({id:5,title:'Commercial Plot · Shaheed Path',type:'plot',purpose:'buy',price:21000000,loc:'Shaheed Path',imgs:[IMG.l,IMG.k,IMG.g],sqft:3200,match:85,fair:'above',diff:'+6% of median',desc:'High-visibility commercial plot on the Shaheed Path service lane. Ideal for showroom, clinic or office build-to-suit.',amens:['Main Road Frontage','High Footfall Zone','Commercial Zoning'],specs:{'Plot Area':'3200 sqft',Dimensions:'40 × 80 ft',Facing:'West','Road Width':'60 ft (service lane)',Zoning:'Commercial',Approval:'LDA Approved'}}),
+P({id:6,title:'Luxury Villa · Ansal API',type:'villa',purpose:'buy',price:26500000,loc:'Sushant Golf City',imgs:[IMG.e,IMG.g,IMG.f],beds:4,baths:5,sqft:3600,furn:'Semi-Furnished',featured:true,match:92,desc:'Independent 4 BHK villa with private lawn, home theatre room and servant quarter, inside the golf-course township.',amens:['Private Lawn','Home Theatre','Servant Quarter','2-Car Garage','Golf Membership','Gated Security'],specs:{'Plot Area':'2400 sqft','Built-up':'3600 sqft',Floors:'G+2','Age':'2 years',Facing:'East','RERA ID':'UPRERAPRJ30871'}}),
+P({id:7,title:'1 BHK Starter Home · Indira Nagar',type:'flat',purpose:'buy',price:3200000,loc:'Indira Nagar',imgs:[IMG.d,IMG.i,IMG.a],beds:1,baths:1,sqft:620,furn:'Unfurnished',match:82,desc:'Compact, well-ventilated 1 BHK near Munshi Pulia metro. Great first home or rental investment (yield ≈ 3.8%).',specs:{Floor:'2 of 4','Age':'8 years',Parking:'Open',Facing:'South-East'}}),
+P({id:8,title:'Office Space · Vibhuti Khand',type:'shop',purpose:'rent',price:65000,loc:'Vibhuti Khand',imgs:[IMG.j,IMG.f,IMG.c],sqft:1400,furn:'Furnished',match:87,desc:'Plug-and-play office for 20 seats with cabin, conference room and reception. Building has 100% power backup.',specs:{Floor:'3 of 6',Seats:'20 + 2 cabins',Deposit:'3 months','Available':'Immediate'}}),
+P({id:9,title:'Residential Plot · Mohanlalganj',type:'plot',purpose:'buy',price:2600000,loc:'Mohanlalganj',imgs:[IMG.g,IMG.k,IMG.l],sqft:1350,match:80,desc:'Budget-friendly plot in a developing colony 400 m off Raebareli Road. Registry-ready with clear title.',specs:{'Plot Area':'1350 sqft (150 sq.yd)',Dimensions:'27 × 50 ft',Facing:'South','Road Width':'20 ft',Approval:'Free-hold, clear title','Boundary Wall':'No'}}),
+P({id:10,title:'3 BHK Duplex for Rent · Aliganj',type:'flat',purpose:'rent',price:35000,loc:'Aliganj',imgs:[IMG.f,IMG.b,IMG.d],beds:3,baths:3,sqft:1900,furn:'Semi-Furnished',match:86,desc:'Duplex with separate living and family lounges, small front garden and 2-car parking. Family-preferred society.',specs:{Floors:'Duplex (G+1)',Deposit:'₹70,000',Parking:'2 cars','Available':'1 Aug 2026'}}),
+P({id:11,title:'Retail Shop · Hazratganj',type:'shop',purpose:'buy',price:14500000,loc:'Hazratganj',imgs:[IMG.n,IMG.j,IMG.c],sqft:480,featured:true,match:89,diff:'+3% of median',fair:'above',desc:'Ground-floor shop with 16 ft frontage in the Hazratganj high street. Currently leased at ₹85,000/month (7% yield).',specs:{Frontage:'16 ft',Floor:'Ground','Current Rent':'₹85,000/mo',Yield:'7.0%'}}),
+P({id:12,title:'2 BHK Garden View · Jankipuram',type:'flat',purpose:'buy',price:4500000,loc:'Jankipuram',imgs:[IMG.m,IMG.a,IMG.i],beds:2,baths:2,sqft:950,furn:'Unfurnished',match:84,desc:'Garden-facing 2 BHK in a society with 70% open area. Near proposed metro extension — strong appreciation outlook.',specs:{Floor:'3 of 8','Age':'4 years',Parking:'1 Open',Facing:'North','RERA ID':'UPRERAPRJ11209'}})
+];
+const day=864e5;
+const seedLeads=[
+{id:901,name:'Sanjay Verma',phone:'9812345670',email:'sanjay.v@gmail.com',msg:'Interested in the Sushant Golf City plot. Is the price negotiable?',source:'Enquiry form',propId:2,date:Date.now()-1*day,status:'New',notes:[],follow:'',visit:''},
+{id:902,name:'Priya Agarwal',phone:'9876501234',email:'priya.ag@yahoo.com',msg:'Looking for 2 BHK around ₹60 L in Gomti Nagar.',source:'Search alert',propId:1,date:Date.now()-2*day,status:'Contacted',notes:[{t:Date.now()-1*day,txt:'Called — budget confirmed ₹65 L max. Sharing 2 options.'}],follow:isoIn(1),visit:''},
+{id:903,name:'Imran Siddiqui',phone:'9998877665',email:'imran.s@gmail.com',msg:'Want to see the villa this weekend.',source:'Site visit request',propId:6,date:Date.now()-4*day,status:'Site Visit',notes:[{t:Date.now()-3*day,txt:'Visit fixed for Saturday 11 AM. Send location pin.'}],follow:isoIn(2),visit:isoIn(2)},
+{id:904,name:'Neha Rastogi',phone:'9123456780',email:'neha.r@outlook.com',msg:'Office space for my startup, 15–20 seats.',source:'Enquiry form',propId:8,date:Date.now()-6*day,status:'Negotiation',notes:[{t:Date.now()-5*day,txt:'Asked for ₹58k. Owner firm at ₹62k. Meeting Tuesday.'}],follow:isoIn(-1),visit:''},
+{id:905,name:'Rakesh Gupta',phone:'9871112223',email:'rakesh.g@gmail.com',msg:'Selling my Indira Nagar flat, want valuation.',source:'List-with-us form',propId:null,date:Date.now()-9*day,status:'Closed Won',notes:[{t:Date.now()-2*day,txt:'Mandate signed. Listing going live this week.'}],follow:'',visit:''},
+{id:906,name:'Deepak Yadav',phone:'9765432109',email:'',msg:'Asked about Mohanlalganj plot, found it too far.',source:'WhatsApp',propId:9,date:Date.now()-11*day,status:'Closed Lost',notes:[],follow:'',visit:''}
+];
+function isoIn(n){const d=new Date(Date.now()+n*day);return d.toISOString().slice(0,10)}
+const defSettings={name:'PRIME.',tag:'Estates & Plots',phone:'+91 98765 43210',wa:'919876543210',addr:'Hazratganj, Lucknow',city:'Lucknow',email:'hello@primeestates.in'};
+let db=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.props&&d.leads)return d}catch(e){}
+  return {props:JSON.parse(JSON.stringify(seedProps)),leads:JSON.parse(JSON.stringify(seedLeads)),settings:Object.assign({},defSettings),nextId:100,nextLead:1000}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function resetDemo(){if(!confirm('Reset all demo data? Your added properties & leads will be lost.'))return;localStorage.removeItem(KEY);db=load();applyBrand();renderGrid();renderCats();renderAdmin();toast('Demo data <b>reset</b>.')}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function fmtP(p){if(p.purpose==='rent')return inr(p.price)+'<small>/month</small>';
+  return p.price>=1e7?'₹'+(p.price/1e7).toFixed(2).replace(/\.00$/,'')+' Cr':'₹'+Math.round(p.price/1e5)+' L'}
+function subP(p){if(p.purpose==='rent')return 'Deposit as per terms';return p.sqft?inr(Math.round(p.price/p.sqft))+'/sqft':''}
+function typeName(t){return{flat:'Flat / Apartment',plot:'Plot',villa:'Villa / House',shop:'Shop / Office'}[t]||t}
+function fmtDate(ts){return new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function toast(msg){const t=$('toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),3200)}
+function scrollToId(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+function trend(p){const base=p.purpose==='rent'?p.price*12:p.price;const arr=[];let v=base*0.88;
+  for(let i=0;i<12;i++){v*=(1+(Math.sin(i*1.7+p.id)*0.008+0.011));arr.push(v)}arr[11]=base;return arr}
+
+/* ---------- app switch ---------- */
+function switchApp(which){
+  $('siteView').classList.toggle('hide',which!=='site');
+  $('adminView').classList.toggle('hide',which!=='admin');
+  $('pvSite').classList.toggle('on',which==='site');
+  $('pvAdmin').classList.toggle('on',which==='admin');
+  if(which==='admin'&&!$('adminShell').classList.contains('hide'))renderAdmin();
+  window.scrollTo(0,0);
+}
+
+/* ---------- brand ---------- */
+function applyBrand(){const s=db.settings;
+  document.querySelectorAll('.brandPhoneTxt').forEach(e=>e.textContent=s.phone);
+  document.querySelectorAll('.brandAddrTxt').forEach(e=>e.textContent=s.addr);
+  document.querySelectorAll('.heroCityTxt').forEach(e=>e.textContent=s.city);
+  $('heroCity').textContent=s.city;
+  $('heroEyebrow').textContent=s.city+' · Verified Listings · RERA Registered';
+  $('brandPhoneLink').textContent='📞 '+s.phone;$('brandPhoneLink').href='tel:'+s.phone.replace(/\s/g,'');
+  $('waFloat').href='https://wa.me/'+s.wa+'?text='+encodeURIComponent('Hi '+s.name+' — I am looking for a property in '+s.city+'.');
+}
+
+/* ---------- filters + grid ---------- */
+const F={purpose:'all',type:'all',budget:0,beds:'0',furn:'all',q:''};
+function fSet(k,v,btn){F[k]=v;if(btn){[...btn.parentElement.children].forEach(c=>c.classList.remove('on'));btn.classList.add('on')}renderGrid()}
+function fBudgetChange(v){v=+v;F.budget=v>=30000000?0:v;$('fBudgetLbl').textContent=F.budget?('≤ '+(v>=1e7?'₹'+(v/1e7).toFixed(1)+' Cr':'₹'+Math.round(v/1e5)+' L')):'Any';renderGrid()}
+function clearFilters(){F.purpose='all';F.type='all';F.budget=0;F.beds='0';F.furn='all';F.q='';
+  ['fPurpose','fType','fBeds','fFurn'].forEach(id=>{[...$(id).children].forEach((c,i)=>c.classList.toggle('on',i===0))});
+  $('fBudget').value=30000000;$('fBudgetLbl').textContent='Any';$('hSearch').value='';renderGrid()}
+function setPurpose(v){F.purpose=v;syncChips('fPurpose',v);renderGrid();scrollToId('listings')}
+function setType(v){F.type=v;syncChips('fType',v);renderGrid();scrollToId('listings')}
+function syncChips(id,v){[...$(id).children].forEach(c=>c.classList.toggle('on',c.dataset.v===String(v)))}
+function heroTab(btn,v){[...btn.parentElement.children].forEach(c=>c.classList.remove('on'));btn.classList.add('on');
+  if(v==='plot'){F.type='plot';F.purpose='buy';syncChips('fType','plot');syncChips('fPurpose','buy')}
+  else{F.purpose=v;F.type='all';syncChips('fPurpose',v);syncChips('fType','all')}renderGrid()}
+function heroSearch(){F.q=$('hSearch').value.trim().toLowerCase();
+  const t=$('hType').value;if(t!=='all'){F.type=t;syncChips('fType',t)}
+  const b=+$('hBudget').value;if(b){F.budget=b;$('fBudget').value=b;fBudgetChange(b)}
+  renderGrid();scrollToId('listings')}
+function filtered(){return db.props.filter(p=>p.status==='active')
+  .filter(p=>F.purpose==='all'||p.purpose===F.purpose)
+  .filter(p=>F.type==='all'||p.type===F.type)
+  .filter(p=>!F.budget||p.purpose==='rent'||p.price<=F.budget)
+  .filter(p=>F.beds==='0'||(F.beds==='3'?(p.beds||0)>=3:(p.beds||0)===+F.beds))
+  .filter(p=>F.furn==='all'||p.furn===F.furn)
+  .filter(p=>!F.q||(p.title+' '+p.loc+' '+p.desc).toLowerCase().includes(F.q))}
+function renderGrid(){const list=filtered();const s=$('sortSel').value;
+  list.sort((a,b)=>s==='plow'?a.price-b.price:s==='phigh'?b.price-a.price:s==='new'?b.created-a.created:b.match-a.match);
+  $('resCount').textContent=list.length;
+  $('grid').innerHTML=list.map(p=>`
+  <div class="card" onclick="openProp(${p.id})">
+    <div class="imgbox">
+      <img src="${p.imgs[0]}" alt="" loading="lazy" onerror="this.style.display='none'">
+      ${p.featured?'<div class="ribbon">★ FEATURED</div>':''}
+      ${p.verified?'<div class="vbadge">✓ Verified</div>':''}
+      <div class="tagline">${esc(p.furn!=='—'&&p.furn?p.furn+' · ':'')}${p.purpose==='rent'?'For Rent':'For Sale'} · ${typeName(p.type)}</div>
+    </div>
+    <div class="body">
+      <div class="price">${fmtP(p)}</div>
+      <div class="pills"><span class="pill ${p.fair==='fair'?'pill-fair':'pill-above'}">${p.fair==='fair'?'✓ Fair price':'▲ Above median'}</span></div>
+      <h4>${esc(p.title)}</h4>
+      <div class="loc">◈ ${esc(p.loc)}, ${esc(db.settings.city)}</div>
+      <div class="foot">
+        ${p.type==='plot'?`<span>⛶ <b>${p.sqft}</b> sqft</span><span>🧭 ${esc((p.specs&&p.specs.Facing)||'—')}</span><span>🛣 ${esc((p.specs&&p.specs['Road Width'])||'—')}</span>`
+        :`${p.beds?`<span>🛏 <b>${p.beds}</b> bed</span>`:''}${p.baths?`<span>🛁 ${p.baths}</span>`:''}<span>⛶ <b>${p.sqft}</b> sqft</span>`}
+        <div class="match"><div class="n">${p.match}</div><div class="t">MATCH</div></div>
+      </div>
+    </div>
+  </div>`).join('')||'<p style="color:var(--muted);padding:30px">No properties match these filters. <a href="#" onclick="clearFilters();return false">Clear all</a></p>'}
+function renderCats(){const c={flat:0,plot:0,villa:0,shop:0};db.props.forEach(p=>{if(p.status==='active')c[p.type]=(c[p.type]||0)+1});
+  $('cats').innerHTML=[['flat','🏢','Flats & Apartments'],['plot','📐','Plots & Land'],['villa','🏡','Villas & Houses'],['shop','🏬','Commercial']]
+  .map(([t,ic,n])=>`<div class="cat" onclick="setType('${t}')"><div class="ic">${ic}</div><h4>${n}</h4><p>${c[t]||0} active listings</p></div>`).join('')}
+
+/* ---------- leads ---------- */
+function addLead(o){const lead=Object.assign({id:db.nextLead++,date:Date.now(),status:'New',notes:[],follow:'',visit:'',email:'',msg:'',propId:null},o);
+  db.leads.unshift(lead);save();updateLeadBadge();return lead}
+function updateLeadBadge(){const n=db.leads.filter(l=>l.status==='New').length;const b=$('leadBadge');if(b)b.textContent=n}
+function validPhone(ph){return /^[6-9]\d{9}$/.test(ph.replace(/\D/g,'').slice(-10))}
+function alertSubmit(e){e.preventDefault();const em=$('alertEmail').value.trim();if(!em)return false;
+  addLead({name:'Search alert subscriber',phone:'',email:em,msg:'Wants alerts for current search filters',source:'Search alert'});
+  $('alertEmail').value='';toast('🔔 Alert set! <b>We\'ll email you</b> new matches.');return false}
+function ownerSubmit(e){e.preventDefault();const n=$('oName').value.trim(),ph=$('oPhone').value.trim();
+  if(!n||!validPhone(ph)){toast('Please enter your name and a valid <b>10-digit</b> phone number.');return false}
+  addLead({name:n,phone:ph,msg:'Wants to list: '+($('oType').value||'property')+' in '+($('oLoc').value||db.settings.city),source:'List-with-us form'});
+  $('oName').value='';$('oPhone').value='';$('oLoc').value='';
+  toast('✅ Thanks '+esc(n.split(' ')[0])+'! Our team will <b>call you shortly</b> for a free valuation.');return false}
+/* ---------- property detail modal ---------- */
+let curProp=null,curTab='overview';
+function openProp(id){curProp=db.props.find(p=>p.id===id);if(!curProp)return;curTab='overview';
+  const p=curProp,s=db.settings;
+  $('propOverlay').innerHTML=`
+  <div class="modal">
+    <div class="mhero">
+      <img id="mHeroImg" src="${p.imgs[0]}" alt="" onerror="this.style.display='none'">
+      <div class="shade"></div>
+      <div class="thumbs">${p.imgs.map((u,i)=>`<img src="${u}" class="${i===0?'on':''}" onclick="setHeroImg(this,'${u}')" onerror="this.remove()">`).join('')}</div>
+      <button class="close" onclick="closeProp()">✕</button>
+      <div class="info">
+        <div>${p.featured?'<span class="pill pill-gold" style="margin-bottom:8px">★ FEATURED</span><br>':''}
+          <h2>${esc(p.title)}</h2><div class="loc">◈ ${esc(p.loc)}, ${esc(s.city)} · ${typeName(p.type)}</div></div>
+        <div class="pr">${fmtP(p)}<small>${subP(p)}</small></div>
+      </div>
+    </div>
+    <div class="mact">
+      <a class="btn btn-green" target="_blank" href="https://wa.me/${s.wa}?text=${encodeURIComponent('Hi, I am interested in "'+p.title+'" ('+p.loc+'). Please share details.')}">● WhatsApp</a>
+      <button class="btn btn-gold" onclick="showTab('avail');document.querySelector('.mtabs')?.scrollIntoView({behavior:'smooth'})">📅 Book Site Visit</button>
+      <button class="btn btn-line" onclick="shareProp()">↗ Share</button>
+      <button class="btn btn-line" onclick="toast('♡ Saved to your <b>shortlist</b>.')">♡ Save</button>
+      <div class="right">
+        <span class="pill ${p.fair==='fair'?'pill-fair':'pill-above'}">${p.fair==='fair'?'✓ Fair price':'▲ Above median'} · ${esc(p.diff)}</span>
+        <div class="match"><div class="n">${p.match}</div><div class="t">MATCH</div></div>
+      </div>
+    </div>
+    <div class="mtabs">
+      ${[['overview','Overview'],['features','Features'],['location','Location'],['trends','Price Trends'],['avail','Availability'],['emi','EMI · Afford it?']].map(([k,n])=>`<button class="mtab ${k==='overview'?'on':''}" data-t="${k}" onclick="showTab('${k}')">${n}</button>`).join('')}
+    </div>
+    <div class="mbody" id="mBody"></div>
+    <div class="enq">
+      <h3>Enquire about this property</h3>
+      <p>Share your details — our team calls back within 30 minutes (9 AM – 8 PM).</p>
+      <form onsubmit="return enqSubmit(event)">
+        <div class="row2">
+          <input id="eName" placeholder="Full name *" required>
+          <input id="ePhone" placeholder="Phone (10 digits) *" required>
+          <input id="eEmail" type="email" placeholder="Email (optional)">
+        </div>
+        <div class="row1">
+          <input id="eMsg" placeholder="Message — e.g. Is the price negotiable?">
+          <input id="eDate" type="date" title="Preferred visit date">
+          <button class="btn btn-navy" type="submit">Send Enquiry →</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  $('propOverlay').classList.remove('hide');document.body.style.overflow='hidden';showTab('overview')}
+function closeProp(){$('propOverlay').classList.add('hide');document.body.style.overflow=''}
+function setHeroImg(el,u){$('mHeroImg').src=u;el.parentElement.querySelectorAll('img').forEach(t=>t.classList.remove('on'));el.classList.add('on')}
+function shareProp(){const txt=curProp.title+' · '+fmtP(curProp).replace(/<[^>]*>/g,'')+' · '+db.settings.name;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt+' — '+location.href).catch(()=>{});toast('🔗 Listing details <b>copied</b> — paste anywhere.')}
+function showTab(k){curTab=k;document.querySelectorAll('.mtab').forEach(t=>t.classList.toggle('on',t.dataset.t===k));
+  const p=curProp,body=$('mBody');if(!p)return;
+  if(k==='overview'){body.innerHTML=`<h3>About this ${typeName(p.type).toLowerCase()}</h3>
+    <p style="color:#3a4150">${esc(p.desc)}</p>
+    <div class="specgrid">
+      ${p.type!=='plot'&&p.beds?`<div class="spec"><div class="k">Configuration</div><div class="v">${p.beds} BHK · ${p.baths} Bath</div></div>`:''}
+      <div class="spec"><div class="k">${p.type==='plot'?'Plot Area':'Carpet Area'}</div><div class="v">${p.sqft} sqft</div></div>
+      ${p.furn&&p.furn!=='—'?`<div class="spec"><div class="k">Furnishing</div><div class="v">${esc(p.furn)}</div></div>`:''}
+      ${Object.entries(p.specs||{}).map(([kk,v])=>`<div class="spec"><div class="k">${esc(kk)}</div><div class="v">${esc(v)}</div></div>`).join('')}
+    </div>`}
+  else if(k==='features'){body.innerHTML=`<h3>Features &amp; amenities</h3><div class="sub">Everything included with this property.</div>
+    <div class="amen">${(p.amens||[]).map(a=>`<div>✓ ${esc(a)}</div>`).join('')}</div>`}
+  else if(k==='location'){body.innerHTML=`<h3>Location · ${esc(p.loc)}</h3>
+    <div class="sub">${esc(p.loc)}, ${esc(db.settings.city)} — distances are approximate.</div>
+    <div style="background:linear-gradient(rgba(16,24,40,.55),rgba(16,24,40,.55)),url('${IMG.k}') center/cover;border-radius:12px;height:170px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;margin-bottom:16px">📍 Map preview — enable Google Maps in production</div>
+    ${[['🚇 Nearest Metro','1.2 km'],['🏫 Schools (DPS, CMS)','0.8 km'],['🏥 Hospital (Medanta)','2.5 km'],['🛒 Mall / Market','1.0 km'],['✈️ Airport','14 km']].map(([a,b])=>`<div class="landmark"><span>${a}</span><span>${b}</span></div>`).join('')}`}
+  else if(k==='trends'){const t=trend(p);body.innerHTML=`<h3>${p.purpose==='rent'?'Rental price trend':'Price trend'} · ${esc(p.loc)} · ${p.type==='plot'?'Plots':(p.beds?p.beds+'-bed':typeName(p.type))}</h3>
+    <div class="sub">Median asking ${p.purpose==='rent'?'rent':'price'} over the past 12 months, with this listing marked.</div>
+    <div class="chartbox">${chartSVG(t,p)}</div>`}
+  else if(k==='avail'){body.innerHTML=`<h3>Availability</h3>
+    <div class="specgrid" style="margin-bottom:20px">
+      <div class="spec"><div class="k">Status</div><div class="v" style="color:var(--green)">● Available</div></div>
+      <div class="spec"><div class="k">${p.purpose==='rent'?'Available from':'Possession'}</div><div class="v">${esc((p.specs&&p.specs.Available)||'Immediate')}</div></div>
+      <div class="spec"><div class="k">Site visits</div><div class="v">All days · 10 AM – 6 PM</div></div>
+    </div>
+    <h3 style="font-size:18px">Book a site visit</h3>
+    <div class="sub">Pick a date — our executive will confirm on call.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;max-width:520px">
+      <input type="date" id="vDate" min="${isoIn(1)}" value="${isoIn(2)}" style="flex:1">
+      <input id="vPhone" placeholder="Your phone (10 digits)" style="flex:1">
+      <button class="btn btn-gold" onclick="bookVisit()">Confirm Visit →</button>
+    </div>`}
+  else if(k==='emi'){const def=Math.round(p.purpose==='rent'?500000:p.price*0.8);
+    body.innerHTML=`<h3>EMI calculator · Can you afford it?</h3>
+    <div class="sub">Assumes 20% down payment. Adjust to match your bank offer.</div>
+    <div class="emigrid"><div>
+      <label>Loan amount (₹)</label><input type="number" id="emiAmt" value="${def}" oninput="calcEmi()">
+      <label>Interest rate (% p.a.)</label><input type="number" id="emiRate" value="8.5" step="0.1" oninput="calcEmi()">
+      <label>Tenure (years)</label><input type="number" id="emiYrs" value="20" oninput="calcEmi()">
+    </div>
+    <div class="emiout"><div class="eyebrow">Monthly EMI</div><div class="big" id="emiOut">—</div>
+      <div class="row"><span>Total interest</span><b id="emiInt">—</b></div>
+      <div class="row"><span>Total payable</span><b id="emiTot">—</b></div>
+    </div></div>`;calcEmi()}}
+function chartSVG(t,p){const W=820,H=270,L=56,R=110,T=26,B=34;const min=Math.min(...t)*0.985,max=Math.max(...t)*1.01;
+  const X=i=>L+i*(W-L-R)/11,Y=v=>T+(H-T-B)*(1-(v-min)/(max-min));
+  const months=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+  const pts=t.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  const area=`M ${X(0)},${Y(t[0]).toFixed(1)} `+t.map((v,i)=>`L ${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')+` L ${X(11)},${H-B} L ${X(0)},${H-B} Z`;
+  const ticks=[0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f,y=Y(v).toFixed(1);
+    return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#E7E4DC" stroke-dasharray="3 4"/><text x="${L-8}" y="${+y+4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6B7280">${shortV(v,p)}</text>`}).join('');
+  const lbls=months.map((m,i)=>`<text x="${X(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7280">${m}</text>`).join('');
+  const lx=X(11).toFixed(1),ly=Y(t[11]).toFixed(1);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A441" stop-opacity=".35"/><stop offset="1" stop-color="#D9A441" stop-opacity=".02"/></linearGradient></defs>
+    ${ticks}<path d="${area}" fill="url(#gfill)"/><polyline points="${pts}" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linejoin="round"/>
+    <line x1="${lx}" y1="${T}" x2="${lx}" y2="${H-B}" stroke="#9aa1b0" stroke-dasharray="2 4"/>
+    <circle cx="${lx}" cy="${ly}" r="5.5" fill="#101828" stroke="#fff" stroke-width="2"/>
+    <text x="${+lx+10}" y="${Math.max(+ly-10,16)}" font-family="Playfair Display" font-weight="700" font-size="13" fill="#101828">This listing · ${shortV(t[11],p)}</text>
+    ${lbls}</svg>`}
+function shortV(v,p){if(p.purpose==='rent')v=v/12;return v>=1e7?'₹'+(v/1e7).toFixed(2)+'Cr':v>=1e5?'₹'+(v/1e5).toFixed(1)+'L':'₹'+(v/1e3).toFixed(0)+'k'}
+function calcEmi(){const P=+$('emiAmt').value||0,r=(+$('emiRate').value||0)/1200,n=(+$('emiYrs').value||0)*12;
+  if(!P||!r||!n){$('emiOut').textContent='—';return}
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  $('emiOut').textContent=inr(Math.round(emi));$('emiInt').textContent=inr(Math.round(emi*n-P));$('emiTot').textContent=inr(Math.round(emi*n))}
+function bookVisit(){const ph=$('vPhone').value.trim();if(!validPhone(ph)){toast('Please enter a valid <b>10-digit phone</b> to confirm the visit.');return}
+  addLead({name:'Visit request',phone:ph,msg:'Site visit requested for '+$('vDate').value,source:'Site visit request',propId:curProp.id,status:'Site Visit',visit:$('vDate').value});
+  toast('📅 Visit booked for <b>'+$('vDate').value+'</b>! We\'ll call to confirm.')}
+function enqSubmit(e){e.preventDefault();const n=$('eName').value.trim(),ph=$('ePhone').value.trim();
+  if(!n||!validPhone(ph)){toast('Please enter your name and a valid <b>10-digit</b> phone number.');return false}
+  addLead({name:n,phone:ph,email:$('eEmail').value.trim(),msg:$('eMsg').value.trim()||('Interested in '+curProp.title),source:'Enquiry form',propId:curProp.id,visit:$('eDate').value||''});
+  closeProp();toast('✅ Enquiry sent, '+esc(n.split(' ')[0])+'! Our team will <b>call you shortly</b>.');return false}
+/* ================= ADMIN / CRM ================= */
+const STAGES=['New','Contacted','Site Visit','Negotiation','Closed Won','Closed Lost'];
+let adminPage='dash',leadFilter='all';
+function doLogin(){$('loginScreen').classList.add('hide');$('adminShell').classList.remove('hide');renderAdmin()}
+function logout(){$('adminShell').classList.add('hide');$('loginScreen').classList.remove('hide')}
+function adminNav(p,btn){adminPage=p;document.querySelectorAll('.snav[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));renderAdmin()}
+function renderAdmin(){updateLeadBadge();const m=$('adminMain');if(!m)return;
+  if(adminPage==='dash')m.innerHTML=dashHTML();
+  else if(adminPage==='props')m.innerHTML=propsHTML();
+  else if(adminPage==='leads')m.innerHTML=leadsHTML();
+  else if(adminPage==='visits')m.innerHTML=visitsHTML();
+  else if(adminPage==='settings')m.innerHTML=settingsHTML()}
+function statusPill(st){const map={'New':'pill-gold','Contacted':'pill-navy','Site Visit':'pill-navy','Negotiation':'pill-gold','Closed Won':'pill-fair','Closed Lost':'pill-above'};
+  return `<span class="pill ${map[st]||'pill-navy'}">${st}</span>`}
+function propName(id){const p=db.props.find(x=>x.id===id);return p?p.title:'General enquiry'}
+
+/* ----- dashboard ----- */
+function dashHTML(){const L=db.leads;
+  const open=L.filter(l=>!l.status.startsWith('Closed')).length;
+  const visits=L.filter(l=>l.visit&&l.visit>=isoIn(0)).length;
+  const monthStart=new Date();monthStart.setDate(1);
+  const won=L.filter(l=>l.status==='Closed Won'&&l.date>=+monthStart).length;
+  const weeks=[5,4,3,2,1,0].map(w=>{const from=Date.now()-(w+1)*7*day,to=Date.now()-w*7*day;
+    return L.filter(l=>l.date>from&&l.date<=to).length});
+  const mx=Math.max(...weeks,1);
+  const recent=[...L].sort((a,b)=>b.date-a.date).slice(0,6);
+  return `<div class="mainhead"><h1>Dashboard</h1><div class="right"><span class="eyebrow grey" style="align-self:center">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</span></div></div>
+  <div class="statrow">
+    <div class="stat"><div class="k">Total Properties</div><div class="v">${db.props.length}</div><div class="d">${db.props.filter(p=>p.status==='active').length} active</div></div>
+    <div class="stat"><div class="k">Open Leads</div><div class="v">${open}</div><div class="d">${L.filter(l=>l.status==='New').length} new this week</div></div>
+    <div class="stat"><div class="k">Visits Scheduled</div><div class="v">${visits}</div><div class="d">upcoming</div></div>
+    <div class="stat"><div class="k">Deals Closed · Month</div><div class="v">${won}</div><div class="d" style="color:var(--gold-d)">keep pushing ✦</div></div>
+  </div>
+  <div class="dashgrid">
+    <div class="panel"><h3>Recent leads</h3><table class="tbl"><thead><tr><th>Lead</th><th>Interested in</th><th>Source</th><th>Status</th></tr></thead>
+      <tbody>${recent.map(l=>`<tr style="cursor:pointer" onclick="adminNav('leads');openDrawer(${l.id})"><td><b>${esc(l.name)}</b><br><span style="color:var(--muted);font-size:12px">${esc(l.phone||l.email||'—')}</span></td><td style="font-size:12.5px">${esc(propName(l.propId))}</td><td style="font-size:12.5px">${esc(l.source)}</td><td>${statusPill(l.status)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="panel"><h3>Leads per week</h3><div class="bars" style="margin:26px 6px 30px">
+      ${weeks.map((n,i)=>`<div class="bar" style="height:${Math.round(n/mx*100)}%"><span>${n}</span><i>W${i+1}</i></div>`).join('')}</div>
+      <p style="color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px">Last 6 weeks · every website form feeds this pipeline automatically.</p></div>
+  </div>`}
+
+/* ----- properties ----- */
+function propsHTML(){return `<div class="mainhead"><h1>Properties</h1>
+  <div class="right"><button class="btn btn-gold" onclick="openEdit(null)">＋ Add Property</button></div></div>
+  <div class="panel"><table class="tbl"><thead><tr><th></th><th>Property</th><th>Type</th><th>Price</th><th>Status</th><th>Featured</th><th></th></tr></thead><tbody>
+  ${db.props.map(p=>`<tr>
+    <td><img src="${p.imgs[0]}" style="width:58px;height:42px;object-fit:cover;border-radius:8px" onerror="this.style.display='none'"></td>
+    <td><b>${esc(p.title)}</b><br><span style="color:var(--muted);font-size:12px">◈ ${esc(p.loc)} · ${p.sqft} sqft</span></td>
+    <td>${typeName(p.type)}<br><span style="color:var(--muted);font-size:12px">${p.purpose==='rent'?'Rent':'Sale'}</span></td>
+    <td><b>${fmtP(p)}</b></td>
+    <td><button class="thumbtag ${p.status==='active'?'active':'sold'}" onclick="togProp(${p.id},'status')">${p.status==='active'?'● Active':'Sold'}</button></td>
+    <td><button class="thumbtag ${p.featured?'':'sold'}" style="${p.featured?'background:var(--gold-soft);color:#8a6a1e':''}" onclick="togProp(${p.id},'featured')">${p.featured?'★ Featured':'—'}</button></td>
+    <td style="white-space:nowrap"><button class="btn btn-line" style="padding:6px 12px" onclick="openEdit(${p.id})">Edit</button>
+    <button class="btn btn-red" style="padding:6px 12px" onclick="delProp(${p.id})">🗑</button></td></tr>`).join('')}
+  </tbody></table></div>`}
+function togProp(id,k){const p=db.props.find(x=>x.id===id);if(!p)return;
+  if(k==='status')p.status=p.status==='active'?'sold':'active';else p.featured=!p.featured;
+  save();renderAdmin();renderGrid();renderCats()}
+function delProp(id){if(!confirm('Delete this property?'))return;db.props=db.props.filter(p=>p.id!==id);save();renderAdmin();renderGrid();renderCats();toast('Property <b>deleted</b>.')}
+function openEdit(id){const p=id?db.props.find(x=>x.id===id):null;
+  $('editOverlay').innerHTML=`<div class="modal small">
+    <div class="mbody"><h3>${p?'Edit property':'Add new property'}</h3>
+    <div class="sub">New listings appear on the website instantly.</div>
+    <div class="formgrid">
+      <div class="full"><label>Title *</label><input id="pTitle" value="${p?esc(p.title):''}" placeholder="e.g. 2 BHK · Emerald Heights"></div>
+      <div><label>Type</label><select id="pType" onchange="edType()"><option value="flat">Flat / Apartment</option><option value="plot">Plot</option><option value="villa">Villa / House</option><option value="shop">Shop / Office</option></select></div>
+      <div><label>Purpose</label><select id="pPurpose"><option value="buy">Sale</option><option value="rent">Rent</option></select></div>
+      <div><label>Price (₹) *</label><input id="pPrice" type="number" value="${p?p.price:''}" placeholder="6200000"></div>
+      <div><label>Locality *</label><input id="pLoc" value="${p?esc(p.loc):''}" placeholder="Gomti Nagar"></div>
+      <div><label>Area (sqft)</label><input id="pSqft" type="number" value="${p?p.sqft:''}"></div>
+      <div><label>Image URL</label><input id="pImg" value="${p?esc(p.imgs[0]):''}" placeholder="https://…"></div>
+      <div id="fldFlat" class="full"><div class="formgrid" style="margin-top:2px">
+        <div><label>Bedrooms</label><input id="pBeds" type="number" value="${p&&p.beds?p.beds:''}"></div>
+        <div><label>Bathrooms</label><input id="pBaths" type="number" value="${p&&p.baths?p.baths:''}"></div>
+        <div><label>Furnishing</label><select id="pFurn"><option>Unfurnished</option><option>Semi-Furnished</option><option>Furnished</option></select></div>
+        <div><label>Floor</label><input id="pFloor" value="${p&&p.specs&&p.specs.Floor?esc(p.specs.Floor):''}" placeholder="7 of 12"></div>
+      </div></div>
+      <div id="fldPlot" class="full hide"><div class="formgrid" style="margin-top:2px">
+        <div><label>Dimensions</label><input id="pDim" placeholder="30 × 60 ft" value="${p&&p.specs&&p.specs.Dimensions?esc(p.specs.Dimensions):''}"></div>
+        <div><label>Facing</label><input id="pFace" placeholder="North-East" value="${p&&p.specs&&p.specs.Facing?esc(p.specs.Facing):''}"></div>
+        <div><label>Road width</label><input id="pRoad" placeholder="30 ft" value="${p&&p.specs&&p.specs['Road Width']?esc(p.specs['Road Width']):''}"></div>
+        <div><label>Approval</label><input id="pAppr" placeholder="LDA Approved" value="${p&&p.specs&&p.specs.Approval?esc(p.specs.Approval):''}"></div>
+      </div></div>
+      <div class="full"><label>Description</label><textarea id="pDesc" rows="3">${p?esc(p.desc):''}</textarea></div>
+      <div><label>Fair-price tag</label><select id="pFair"><option value="fair">✓ Fair price</option><option value="above">▲ Above median</option></select></div>
+      <div><label>Featured?</label><select id="pFeat"><option value="no">No</option><option value="yes">★ Yes</option></select></div>
+    </div></div>
+    <div class="mfoot"><button class="btn btn-line" onclick="closeEdit()">Cancel</button>
+    <button class="btn btn-navy" onclick="saveProp(${p?p.id:'null'})">${p?'Save changes':'Publish listing →'}</button></div>
+  </div>`;
+  $('editOverlay').classList.remove('hide');
+  if(p){$('pType').value=p.type;$('pPurpose').value=p.purpose;$('pFair').value=p.fair;$('pFeat').value=p.featured?'yes':'no';if(p.furn&&p.furn!=='—')$('pFurn').value=p.furn}
+  edType()}
+function edType(){const t=$('pType').value;$('fldFlat').classList.toggle('hide',!(t==='flat'||t==='villa'));$('fldPlot').classList.toggle('hide',t!=='plot')}
+function closeEdit(){$('editOverlay').classList.add('hide')}
+function saveProp(id){const title=$('pTitle').value.trim(),price=+$('pPrice').value,loc=$('pLoc').value.trim();
+  if(!title||!price||!loc){toast('Title, <b>price</b> and locality are required.');return}
+  const t=$('pType').value;const specs={};
+  if(t==='flat'||t==='villa'){if($('pFloor').value)specs.Floor=$('pFloor').value}
+  if(t==='plot'){if($('pDim').value)specs.Dimensions=$('pDim').value;if($('pFace').value)specs.Facing=$('pFace').value;
+    if($('pRoad').value)specs['Road Width']=$('pRoad').value;if($('pAppr').value)specs.Approval=$('pAppr').value}
+  const base={title,type:t,purpose:$('pPurpose').value,price,loc,sqft:+$('pSqft').value||0,
+    desc:$('pDesc').value.trim()||'Details coming soon.',fair:$('pFair').value,diff:$('pFair').value==='fair'?'-1% of median':'+5% of median',
+    featured:$('pFeat').value==='yes',furn:(t==='flat'||t==='villa')?$('pFurn').value:'—',
+    beds:(t==='flat'||t==='villa')?(+$('pBeds').value||0):0,baths:(t==='flat'||t==='villa')?(+$('pBaths').value||0):0,specs};
+  const img=$('pImg').value.trim();
+  if(id){const p=db.props.find(x=>x.id===id);Object.assign(p,base);p.specs=Object.assign({},p.specs,specs);if(img)p.imgs[0]=img}
+  else{db.props.unshift(Object.assign({id:db.nextId++,imgs:[img||IMG.a,IMG.c,IMG.g],verified:true,status:'active',match:80+Math.floor(Math.random()*15),amens:['Power Backup','Security','Water Supply'],created:Date.now()},base))}
+  save();closeEdit();renderAdmin();renderGrid();renderCats();toast(id?'Listing <b>updated</b>.':'🎉 Listing <b>published</b> — it\'s live on the website now.')}
+
+/* ----- leads kanban ----- */
+function leadsHTML(){const srcs=[...new Set(db.leads.map(l=>l.source))];
+  const L=db.leads.filter(l=>leadFilter==='all'||l.source===leadFilter);
+  return `<div class="mainhead"><h1>Leads · CRM</h1>
+    <div class="right">
+      <select onchange="leadFilter=this.value;renderAdmin()" style="width:auto">${['all',...srcs].map(s=>`<option value="${esc(s)}" ${s===leadFilter?'selected':''}>${s==='all'?'All sources':esc(s)}</option>`).join('')}</select>
+      <button class="btn btn-line" onclick="exportCSV()">⬇ Export CSV</button>
+    </div></div>
+  <div class="kanban">${STAGES.map(st=>{const cards=L.filter(l=>l.status===st);
+    return `<div class="kcol"><h4>${st}<span>${cards.length}</span></h4>
+    ${cards.map(l=>{const od=l.follow&&l.follow<isoIn(0)&&!l.status.startsWith('Closed');
+      return `<div class="kcard ${od?'overdue':''}" onclick="openDrawer(${l.id})">
+      <b>${esc(l.name)}</b><div class="ph">📞 ${esc(l.phone||l.email||'—')}</div>
+      <span class="prop">${esc(propName(l.propId))}</span>
+      ${od?`<div class="od">⚠ Follow-up overdue (${l.follow})</div>`:''}
+      <div class="meta"><span>${esc(l.source)}</span><span>${fmtDate(l.date)}</span></div></div>`}).join('')||'<p style="color:var(--muted);font-size:12px;padding:6px">—</p>'}</div>`}).join('')}</div>`}
+function openDrawer(id){const l=db.leads.find(x=>x.id===id);if(!l)return;
+  const d=$('drawer');d.innerHTML=`
+  <div class="dhead"><div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div><h3>${esc(l.name)}</h3><div class="ph">📞 ${esc(l.phone||'—')} ${l.email?' · ✉ '+esc(l.email):''}</div></div>
+    <button style="color:#fff;font-size:18px" onclick="closeDrawer()">✕</button></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      ${l.phone?`<a class="btn btn-green" style="padding:8px 14px" target="_blank" href="https://wa.me/91${esc(l.phone)}?text=${encodeURIComponent('Hi '+l.name+', thanks for your interest in '+propName(l.propId)+' — when can we talk?')}">● WhatsApp</a>`:''}
+      ${l.phone?`<a class="btn btn-gold" style="padding:8px 14px" href="tel:${esc(l.phone)}">📞 Call</a>`:''}
+    </div></div>
+  <div class="dbody">
+    <span class="eyebrow grey">Interested in</span>
+    <p style="font-weight:600;margin:4px 0 2px">${esc(propName(l.propId))}</p>
+    <p style="color:var(--muted);font-size:13px">via ${esc(l.source)} · ${fmtDate(l.date)}${l.visit?' · visit: '+l.visit:''}</p>
+    ${l.msg?`<div class="note" style="margin-top:10px">“${esc(l.msg)}”</div>`:''}
+    <label>Pipeline stage</label>
+    <select onchange="setStage(${l.id},this.value)">${STAGES.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select>
+    <label>Next follow-up</label>
+    <input type="date" value="${l.follow||''}" onchange="setFollow(${l.id},this.value)">
+    <label>Notes &amp; timeline</label>
+    <div id="noteList">${(l.notes||[]).slice().reverse().map(n=>`<div class="note"><div class="t">${new Date(n.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>${esc(n.txt)}</div>`).join('')||'<p style="color:var(--muted);font-size:13px">No notes yet.</p>'}</div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="noteTxt" placeholder="e.g. Called — will visit Sunday 11 AM">
+      <button class="btn btn-navy" onclick="addNote(${l.id})">Add</button></div>
+    <button class="btn btn-red" style="margin-top:22px" onclick="delLead(${l.id})">Delete lead</button>
+  </div>`;d.classList.add('open')}
+function closeDrawer(){$('drawer').classList.remove('open')}
+function setStage(id,st){const l=db.leads.find(x=>x.id===id);l.status=st;save();renderAdmin();toast('Moved to <b>'+st+'</b>.')}
+function setFollow(id,v){const l=db.leads.find(x=>x.id===id);l.follow=v;save();renderAdmin()}
+function addNote(id){const t=$('noteTxt').value.trim();if(!t)return;const l=db.leads.find(x=>x.id===id);
+  l.notes.push({t:Date.now(),txt:t});save();openDrawer(id);renderAdmin()}
+function delLead(id){if(!confirm('Delete this lead?'))return;db.leads=db.leads.filter(l=>l.id!==id);save();closeDrawer();renderAdmin()}
+function exportCSV(){const rows=[['Name','Phone','Email','Interested In','Source','Status','Date','Follow-up','Message']];
+  db.leads.forEach(l=>rows.push([l.name,l.phone,l.email,propName(l.propId),l.source,l.status,new Date(l.date).toLocaleDateString('en-IN'),l.follow||'',l.msg]));
+  const csv=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='leads-export.csv';a.click();
+  toast('⬇ <b>leads-export.csv</b> downloaded.')}
+
+/* ----- visits ----- */
+function visitsHTML(){const vs=db.leads.filter(l=>l.visit).sort((a,b)=>a.visit<b.visit?-1:1);
+  return `<div class="mainhead"><h1>Site Visits</h1></div>
+  <div class="panel">${vs.length?`<table class="tbl"><thead><tr><th>Date</th><th>Visitor</th><th>Property</th><th>Status</th><th></th></tr></thead><tbody>
+  ${vs.map(l=>`<tr><td><b>${l.visit}</b>${l.visit<isoIn(0)?' <span class="pill pill-above">past</span>':' <span class="pill pill-fair">upcoming</span>'}</td>
+  <td><b>${esc(l.name)}</b><br><span style="color:var(--muted);font-size:12px">📞 ${esc(l.phone)}</span></td>
+  <td style="font-size:13px">${esc(propName(l.propId))}</td><td>${statusPill(l.status)}</td>
+  <td><button class="btn btn-line" style="padding:6px 12px" onclick="openDrawer(${l.id})">Open lead</button></td></tr>`).join('')}
+  </tbody></table>`:'<p style="color:var(--muted)">No site visits scheduled yet. Visits booked on the website appear here automatically.</p>'}</div>`}
+
+/* ----- settings ----- */
+function settingsHTML(){const s=db.settings;
+  return `<div class="mainhead"><h1>Settings</h1></div>
+  <div class="panel" style="max-width:620px"><h3>Business profile</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:14px">These details power the website header, footer, hero and WhatsApp buttons — config-driven, SaaS-ready for Phase 2.</p>
+    <div class="formgrid">
+      <div><label>Business name</label><input id="sName" value="${esc(s.name)}"></div>
+      <div><label>City</label><input id="sCity" value="${esc(s.city)}"></div>
+      <div><label>Phone (display)</label><input id="sPhone" value="${esc(s.phone)}"></div>
+      <div><label>WhatsApp number (with country code)</label><input id="sWa" value="${esc(s.wa)}"></div>
+      <div class="full"><label>Office address</label><input id="sAddr" value="${esc(s.addr)}"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-navy" onclick="saveSettings()">Save settings</button>
+      <button class="btn btn-red" onclick="resetDemo()">Reset demo data</button>
+    </div></div>
+  <div class="panel" style="max-width:620px"><h3>Roadmap</h3>
+    <p style="font-size:13.5px;color:var(--muted)">✅ <b style="color:var(--ink)">Phase 1</b> — Website + CRM (this prototype)<br>
+    ◻ <b style="color:var(--ink)">Phase 2</b> — Multi-tenant SaaS: per-client branding, subscriptions, super-admin<br>
+    ◻ <b style="color:var(--ink)">Phase 3</b> — Custom domains · WhatsApp Business API · multi-country</p></div>`}
+function saveSettings(){const s=db.settings;s.name=$('sName').value.trim()||s.name;s.city=$('sCity').value.trim()||s.city;
+  s.phone=$('sPhone').value.trim()||s.phone;s.wa=$('sWa').value.replace(/\D/g,'')||s.wa;s.addr=$('sAddr').value.trim()||s.addr;
+  save();applyBrand();renderGrid();toast('Settings <b>saved</b> — website updated.')}
+/* ---------- init ---------- */
+applyBrand();renderGrid();renderCats();updateLeadBadge();
+</script>
+</body>
+</html>
