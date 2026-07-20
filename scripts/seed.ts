@@ -1,4 +1,5 @@
-import "dotenv/config";
+import { config } from "dotenv";
+config({ path: ".env.local" });
 import { createAdminClient } from "../lib/supabase/admin";
 import { slugify } from "../lib/format";
 import type { SettingsData } from "../lib/supabase/types";

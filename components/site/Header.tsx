@@ -37,11 +37,20 @@ export function Header({ settings }: { settings: SettingsData }) {
           <a href="#contact" className="text-[#C6CCD8] font-medium text-sm hover:text-gold">
             Contact
           </a>
+          <Link href="/admin/login" className="text-[#C6CCD8] font-medium text-sm hover:text-gold sm:hidden">
+            Admin Login
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-3.5">
           <a href={phoneHref} className="hidden sm:inline text-white font-semibold text-sm">
             📞 {settings.phone}
           </a>
+          <Link
+            href="/admin/login"
+            className="hidden sm:inline text-[#C6CCD8] font-medium text-sm hover:text-gold"
+          >
+            Admin Login
+          </Link>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 font-semibold rounded-[10px] px-[18px] py-[11px] text-sm bg-gold text-navy hover:bg-gold-dark whitespace-nowrap"
