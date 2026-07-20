@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #FAF9F5;
+  --color-navy: #101828;
+  --color-navy-2: #182238;
+  --color-gold: #D9A441;
+  --color-gold-dark: #C4932F;
+  --color-gold-soft: #F6ECD8;
+  --color-ink: #1F2430;
+  --color-muted: #6B7280;
+  --color-line: #E7E4DC;
+  --color-card: #FFFFFF;
+  --color-green: #1E7A46;
+  --color-green-bg: #E7F3EC;
+  --color-red: #C0392B;
+  --color-red-bg: #FAE9E6;
+  --radius-card: 14px;
+  --shadow-card: 0 6px 24px rgba(16, 24, 40, .08);
+  --shadow-card-lg: 0 14px 40px rgba(16, 24, 40, .16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--color-bg);
+  --color-navy: var(--color-navy);
+  --color-navy-2: var(--color-navy-2);
+  --color-gold: var(--color-gold);
+  --color-gold-dark: var(--color-gold-dark);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-card: var(--color-card);
+  --color-green: var(--color-green);
+  --color-green-bg: var(--color-green-bg);
+  --color-red: var(--color-red);
+  --color-red-bg: var(--color-red-bg);
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono-brand: var(--font-jetbrains), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.font-serif-brand {
+  font-family: var(--font-serif);
+}
+
+.font-mono-brand {
+  font-family: var(--font-mono-brand);
+}
+
+.eyebrow {
+  font-family: var(--font-mono-brand);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.eyebrow-grey {
+  color: var(--color-muted);
 }
